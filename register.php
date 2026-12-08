@@ -33,21 +33,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Παρακαλώ συμπληρώστε όλα τα πεδία.");
     }
 
-    // Κρυπτογράφηση κωδικού
-    $hashedPassword = password_hash($password1, PASSWORD_DEFAULT);
-
     try {
         $stmt = $pdo->prepare("INSERT INTO users1 (username1, email1, password1) VALUES (:username, :email, :password)");
         $stmt->execute([
             ':username' => $username1,
             ':email'    => $email1,
-            ':password' => $hashedPassword
+            ':password' => $password1
         ]);
 
         header("Location: index.html?signup=success");
         exit();
     } catch (PDOException $e) {
-        // Κωδικός 23505 στην PostgreSQL = παραβίαση UNIQUE (υπάρχει ήδη το email)
         if ($e->getCode() == '23505') {
             die("Αυτό το email χρησιμοποιείται ήδη.");
         }
