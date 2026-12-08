@@ -13,7 +13,7 @@ try {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
 
-    $pdo->exec("CREATE TABLE IF NOT EXISTS users (
+    $pdo->exec("CREATE TABLE IF NOT EXISTS users1 (
         id SERIAL PRIMARY KEY,
         username1 VARCHAR(100) NOT NULL,
         email1 VARCHAR(150) UNIQUE NOT NULL,
