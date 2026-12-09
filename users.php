@@ -79,7 +79,7 @@ try {
 <body>
     <h2>  Εγγεγραμένοι χρήστες </h2>
     <p> <a href="users.php?admin_logout=1> Έξοδος </a></p>
-    <?php if(count($users) > 0) : ?>
+    <?php if(count($users1) > 0) : ?>
     <table>
   <thead>
 <tr>
