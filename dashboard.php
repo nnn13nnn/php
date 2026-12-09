@@ -20,7 +20,7 @@ try {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
     $stmt = $pdo->prepare("SELECT id, username1, email1, created_at FROM  users1 WHERE id= :id");
-    $stmt-> execute([':id'=>$_SESSION['user_id'];
+    $stmt-> execute([':id'=>$_SESSION['user_id']]);
     $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
    if(!$currentUser) {
