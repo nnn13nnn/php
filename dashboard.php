@@ -51,7 +51,7 @@ try {
   <p> Email <?= htmlspecialchars($currentUser['email1']) ?> </p>
     <p> Μέλος από <?= htmlspecialchars($currentUser['created_at']) ?> </p>
 
-
+<a href="logout.php"> Αποσύνδεση </a>
 </div>
 
   
