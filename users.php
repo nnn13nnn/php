@@ -83,7 +83,7 @@ try {
 </head>
 <body>
      <h2>Εγγεγραμμένοι Χρήστες</h2>
-<p><a href="index.html"> έξοδος </a></p>
+<a href="logout1.php"> Αποσύνδεση </a>
     <?php if (count($users) > 0): ?>
         <table>
             <thead>
