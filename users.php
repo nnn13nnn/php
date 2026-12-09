@@ -97,7 +97,7 @@ try {
     <td> <?= htmlspecialchars($user['id']) ?> </td>
         <td> <?= htmlspecialchars($user['username1']) ?> </td>
         <td> <?= htmlspecialchars($user['email1']) ?> </td>
-        <td> <?= htmlspecialchars($user[created_at']) ?> </td>
+        <td> <?= htmlspecialchars($user['created_at']) ?> </td>
 
 </tr>
 <?php endforeach; ?>
