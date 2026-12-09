@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-if(!asset($_SESSION['user_id'])){
+if(!isset($_SESSION['user_id'])){
   header("Location : login.html");
   exit();
 }
