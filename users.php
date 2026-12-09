@@ -82,8 +82,8 @@ try {
     </style>
 </head>
 <body>
-    <h2>Εγγεγραμμένοι Χρήστες</h2>
-
+     <h2>Εγγεγραμμένοι Χρήστες</h2>
+<p><a href="users.php?admin_logout=1"> έξοδος </a></p>
     <?php if (count($users) > 0): ?>
         <table>
             <thead>
