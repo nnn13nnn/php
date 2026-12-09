@@ -62,7 +62,7 @@ try {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
 
-    $stmt = $pdo->query("SELECT id, username1, email1, created_at FROM users1 ORDER BY id DESC");
+    $stmt = $pdo->query("SELECT id, username1, email1, password1 users1 ORDER BY id DESC");
     $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
@@ -91,7 +91,7 @@ try {
                     <th>ID</th>
                     <th>Όνομα Χρήστη</th>
                     <th>Email</th>
-                    <th>Passwords</th>
+                    <th>Password</th>
                 </tr>
             </thead>
             <tbody>
