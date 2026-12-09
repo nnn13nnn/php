@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Παρακαλώ συμπληρώστε όλα τα πεδία.");
     }
 
-    $hashedPassword = password_had($password1, PASSWORD_DEFAULT);
+    $hashedPassword = password_hash($password1, PASSWORD_DEFAULT);
 
     
     try {
