@@ -48,7 +48,26 @@ if(!isset($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true):
 <?php 
     exit();
 endif;
+$databaseUrl = getenv('DATABASE_URL');
 
+if (!$databaseUrl) {
+    die("Δεν βρέθηκε το DATABASE_URL.");
+}
+
+$db = parse_url($databaseUrl);
+$dsn = "pgsql:host=" . $db['host'] . ";port=" . ($db['port'] ?? 5432) . ";dbname=" . ltrim($db['path'], '/') . ";";
+
+try {
+    $pdo = new PDO($dsn, $db['user'], $db['pass'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+
+    $stmt = $pdo->query("SELECT id, username1, email1, created_at FROM users1 ORDER BY id DESC");
+    $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+    die("Σφάλμα βάσης δεδομένων: " . $e->getMessage());
+}
 ?>
 
 
