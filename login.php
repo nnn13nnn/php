@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($user && password_verify($password1, $user['password1']) ) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username1'];
-        $_SESSION['email'] = $user['email11'];
+        $_SESSION['email'] = $user['email1'];
 
 
         header("Location: users.php");
