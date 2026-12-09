@@ -33,12 +33,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("Παρακαλώ συμπληρώστε όλα τα πεδία.");
     }
 
+    $hashedPassword = password_had($password1, PASSWORD_DEFAULT);
+
+    
     try {
         $stmt = $pdo->prepare("INSERT INTO users1 (username1, email1, password1) VALUES (:username, :email, :password)");
         $stmt->execute([
             ':username' => $username1,
             ':email'    => $email1,
-            ':password' => $password1
+            ':password' => $hashedPassword
         ]);
 
         header("Location: index.html?signup=success");
