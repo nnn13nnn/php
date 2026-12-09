@@ -70,6 +70,52 @@ try {
 }
 ?>
 
+<!DOCTYPE html>
+<html>
+<head>
+<title> Λίστα χρηστών </title>
+    
+</head>
+<body>
+    <h2>  Εγγεγραμένοι χρήστες </h2>
+    <p> <a href="users.php?admin_logout=1> Έξοδος </a></p>
+    <?php if(count($users) > 0) : ?>
+    <table>
+  <thead>
+<tr>
+<th> ID </th>
+            <th> ID </th>
+            <th> Όνομα Χρήστη </th>
+            <th> email </th>
+            <th> Ημερομηνία εγγραφής </th>
+            
+            </tr>
+            </thead>
+<tbody>
+<?php foreach ($users as $user) : ?>
+    <tr>
+    <td> <?= htmlspecialchars($user['id']) ?> </td>
+        <td> <?= htmlspecialchars($user['username1']) ?> </td>
+        <td> <?= htmlspecialchars($user['email1']) ?> </td>
+        <td> <?= htmlspecialchars($user[created_at']) ?> </td>
+
+</tr>
+<?php endforeach; ?>
+</tbody>
+            
+            </table>
+
+            <?php else: ?>
+            <p> Δεν υπάρχουν εγγραφές </p>
+            <?php endif; ?>
+</body>
+
+    
+</html>
+
+
+
+
 
 
 
