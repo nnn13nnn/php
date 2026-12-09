@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Αναζήτηση χρήστη στη βάση
-    $stmt = $pdo->prepare("SELECT id, username1, password1 FROM users1 WHERE email1 = :email");
+    $stmt = $pdo->prepare("SELECT id, username1, email1, password1 FROM users1 WHERE email1 = :email");
     $stmt->execute([':email' => $email1]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -34,6 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($user && password_verify($password1, $user['password1']) ) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username1'];
+        $_SESSION['email'] = $user['email11'];
+
 
         header("Location: users.php");
         exit();
