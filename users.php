@@ -22,7 +22,25 @@ if(_SERVER['REQUEST_METHOD'] === 'POST'  && isset($_POST['admin_pass'])){
 if(!isset($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true):
   ?>
 
-  
+
+<!DOCTYPE html>
+<head> Πρόσβαση διαχειριστή 
+</head>
+
+<body>
+<h2> Περιοχή Διαχειριστή</h2>
+    <p> Εισάγετε τον κωδικό διαχειριστή  για να δείτε τους χρήστες</p>
+    <?php if ($loginError): ?>
+      <p><?= htmlspecialchars($loginError) ?></p>
+    <?php endif; ?>
+    <form method="POST" action="users.php">
+        <input type="password" name ="admin_pass" placeholder="Κωδικός" required>
+        <button type="submit"> Είσοδος  </button>
+    </form>
+
+    
+</body>
+</html>
   
 
 
