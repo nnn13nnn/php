@@ -45,7 +45,11 @@ if(!isset($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true):
 
 
 
+<?php 
+    exit();
+endif;
 
+?>
 
 
 
