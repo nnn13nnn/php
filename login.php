@@ -30,8 +30,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->execute([':email' => $email1]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Απλή σύγκριση κωδικού χωρίς κρυπτογράφηση
-    if ($user && $password1 === $user['password1']) {
+    // Απλή σύγκριση κωδικού με κρυπτογράφηση
+    if ($user && password_verify($password1, $user['password1']) ) {
         $_SESSION['user_id'] = $user['id'];
         $_SESSION['username'] = $user['username1'];
 
