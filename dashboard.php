@@ -47,7 +47,11 @@ try {
 <body>
 <div>
 <h2> Καλώς ήρθες <?= htmlspecialchars($currentUser['username1']) ?></h2>
-  
+<p> ID Λογαριασμού <?= htmlspecialchars($currentUser['id']) ?> </p>
+  <p> Email <?= htmlspecialchars($currentUser['email1']) ?> </p>
+    <p> Μέλος από <?= htmlspecialchars($currentUser['created_at']) ?> </p>
+
+
 </div>
 
   
