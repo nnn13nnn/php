@@ -24,7 +24,7 @@ try {
     $currentUser = $stmt->fetch(PDO::FETCH_ASSOC);
 
    if(!$currentUser) {
-     session.destroy();
+     session_destroy();
      header("Location: login.html");
      exit();
         
@@ -38,7 +38,7 @@ try {
 
 ?>
 
-<DOCTYPE html>
+<!DOCTYPE html>
 <html>
 <head>
   <title> My personal page</title>
@@ -46,7 +46,7 @@ try {
 
 <body>
 <div>
-<h2> Καλώς ήρθες <?= htmlspecialchars($currentUser['username']) ?></h2>
+<h2> Καλώς ήρθες <?= htmlspecialchars($currentUser['username1']) ?></h2>
   
 </div>
 
