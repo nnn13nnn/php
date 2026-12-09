@@ -33,7 +33,7 @@ if(!isset($_SESSION['is_admin']) || $_SESSION['is_admin'] !== true):
     <?php if ($loginError): ?>
       <p><?= htmlspecialchars($loginError) ?></p>
     <?php endif; ?>
-    <form method="POST" action="users.php">
+    <form method="POST" action="usersnewsletter.php">
         <input type="password" name ="admin_pass" placeholder="Κωδικός" required>
         <button type="submit"> Είσοδος  </button>
     </form>
@@ -62,7 +62,7 @@ try {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
     ]);
 
-    $stmt = $pdo->query("SELECT id, username1, email1, password1 FROM users1 ORDER BY id DESC");
+    $stmt = $pdo->query("SELECT id, email2 FROM users2 ORDER BY id DESC");
     $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
