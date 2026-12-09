@@ -10,7 +10,7 @@ if (isset($_GET['admim_logout'])) {
   $loginError = "" ;
 
 if(_SERVER['REQUEST_METHOD'] === 'POST'  && isset($_POST['admin_pass'])){
-  if(_SESSION['admin_pass'] === $adminPassword {
+  if(_SESSION['admin_pass'] === $adminPassword) {
    
     $_SESSION['is_admin']= true ; 
    }
