@@ -71,52 +71,42 @@ try {
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="el">
 <head>
-<title> Λίστα χρηστών </title>
-    
+    <meta charset="UTF-8">
+    <title>Λίστα Χρηστών</title>
+    <style>
+        table { border-collapse: collapse; width: 60%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
 </head>
 <body>
-    <h2>  Εγγεγραμένοι χρήστες </h2>
-    <p> <a href="users.php?admin_logout=1> Έξοδος </a></p>
-    <?php if(count($users1) > 0) : ?>
-    <table>
-  <thead>
-<tr>
-<th> ID </th>
-            <th> ID </th>
-            <th> Όνομα Χρήστη </th>
-            <th> email </th>
-            <th> Ημερομηνία εγγραφής </th>
-            
-            </tr>
+    <h2>Εγγεγραμμένοι Χρήστες</h2>
+
+    <?php if (count($users) > 0): ?>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Όνομα Χρήστη</th>
+                    <th>Email</th>
+                    <th>Passwords</th>
+                </tr>
             </thead>
-<tbody>
-<?php foreach ($users as $user) : ?>
-    <tr>
-    <td> <?= htmlspecialchars($user['id']) ?> </td>
-        <td> <?= htmlspecialchars($user['username1']) ?> </td>
-        <td> <?= htmlspecialchars($user['email1']) ?> </td>
-        <td> <?= htmlspecialchars($user['created_at']) ?> </td>
-
-</tr>
-<?php endforeach; ?>
-</tbody>
-            
-            </table>
-
-            <?php else: ?>
-            <p> Δεν υπάρχουν εγγραφές </p>
-            <?php endif; ?>
+            <tbody>
+                <?php foreach ($users as $user): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($user['id']) ?></td>
+                        <td><?= htmlspecialchars($user['username1']) ?></td>
+                        <td><?= htmlspecialchars($user['email1']) ?></td>
+                        <td><?= htmlspecialchars($user['password1']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php else: ?>
+        <p>Δεν υπάρχουν ακόμη εγγραφές στη βάση.</p>
+    <?php endif; ?>
 </body>
-
-    
 </html>
-
-
-
-
-
-
-
-
