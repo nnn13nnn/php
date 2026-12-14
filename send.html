@@ -8,21 +8,21 @@
 </head>
 <body>
 
-  <form action="https://formspree.io/f/xyejjeqy" method="POST">
-    <label>
-      Your email:
-      <input type="email" name="email" required>
-    </label>
-
-    <label>
-      Your message:
-      <textarea name="message" required></textarea>
-    </label>
-
-    <!-- your other form fields go here -->
-
-    <button type="submit">Send</button>
-  </form>
+<form
+  action="https://formspree.io/f/xyejjeqy"
+  method="POST"
+  enctype="multipart/form-data"
+>
+  <label>
+    Your email:
+    <input type="email" name="email">
+  </label>
+  <label>
+    Your file:
+    <input type="file" name="upload">
+  </label>
+  <button type="submit">Send</button>
+</form>
 
 </body>
 </html>
