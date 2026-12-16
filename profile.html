@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Διαχείριση Λογαριασμού</title>
+  <link href="https://jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light d-flex justify-content-center align-items-center min-vh-100 p-3">
+
+  <div class="card shadow-lg border-0 rounded-4 w-100" style="max-width: 450px;">
+    <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+      <h4 class="mb-0 fw-semibold">Ρυθμίσεις Λογαριασμού</h4>
+    </div>
+
+    <div class="card-body p-4">
+
+      <!-- =========================================================
+           ΦΟΡΜΑ 1: ΤΡΟΠΟΠΟΙΗΣΗ ΣΤΟΙΧΕΙΩΝ (UPDATE)
+           ========================================================= -->
+      <h6 class="fw-bold text-primary mb-3">Τροποποίηση Στοιχείων</h6>
+      <form action="account_actions.php" method="POST" class="mb-4">
+        <input type="hidden" name="action" value="update">
+
+        <div class="mb-2">
+          <label class="form-label small fw-medium">Το Email σας (για αναγνώριση)</label>
+          <input type="email" name="email1" class="form-control" placeholder="name@example.com" required>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small fw-medium">Τρέχων Κωδικός (για επιβεβαίωση)</label>
+          <input type="password" name="current_password" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label small fw-medium">Νέο Όνομα Χρήστη</label>
+          <input type="text" name="new_username" class="form-control" placeholder="Νέο username" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-medium">Νέος Κωδικός (προαιρετικό)</label>
+          <input type="password" name="new_password" class="form-control" placeholder="Αφήστε κενό αν δεν αλλάζει">
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary rounded-pill fw-semibold">
+            Αποθήκευση Αλλαγών
+          </button>
+        </div>
+      </form>
+
+      <hr class="my-4">
+
+      <!-- =========================================================
+           ΦΟΡΜΑ 2: ΔΙΑΓΡΑΦΗ ΛΟΓΑΡΙΑΣΜΟΥ (DELETE)
+           ========================================================= -->
+      <h6 class="fw-bold text-danger mb-3">Διαγραφή Λογαριασμού</h6>
+      <form action="account_actions.php" method="POST" onsubmit="return confirm('Είστε σίγουροι ότι θέλετε να διαγράψετε οριστικά τον λογαριασμό σας;');">
+        <input type="hidden" name="action" value="delete">
+
+        <div class="mb-2">
+          <input type="email" name="email1" class="form-control" placeholder="Το Email σας" required>
+        </div>
+
+        <div class="mb-3">
+          <input type="password" name="current_password" class="form-control" placeholder="Ο Κωδικός σας" required>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-outline-danger rounded-pill fw-semibold">
+            Οριστική Διαγραφή Λογαριασμού
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+</body>
+</html>
